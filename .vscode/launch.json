@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "AgentLabApplication",
+      "request": "launch",
+      "mainClass": "com.agentlab.AgentLabApplication",
+      "projectName": "agent-lab",
+      "env": {
+        "EMBEDDING_API_KEY": "${env:EMBEDDING_API_KEY}"
+      }
+    }
+  ]
+}

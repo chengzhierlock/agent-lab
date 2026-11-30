@@ -79,7 +79,7 @@ public class EmbeddingClient {
             if (!(item instanceof Map<?, ?> one)) {
                 continue;
             }
-            int index = ((Number) one.getOrDefault("index", 0)).intValue();
+            int index = one.get("index") instanceof Number n ? n.intValue() : 0;
             if (!(one.get("embedding") instanceof List<?> arr)) {
                 throw new IllegalStateException("embedding 响应缺少 embedding 字段: " + one);
             }
