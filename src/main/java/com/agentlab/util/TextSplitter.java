@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 边界感知的文本切分（移植自 ragent 的 TextSplitter）。
+ * 边界感知的文本切分。
  *
  * <p>核心：按字符数大体切，但切点往回退到自然边界，避免腰斩句子、URL、数字。</p>
  */

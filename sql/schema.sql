@@ -7,7 +7,7 @@
 CREATE TABLE IF NOT EXISTS t_kb (
     id          VARCHAR(32) PRIMARY KEY,
     name        VARCHAR(128) NOT NULL,
-    description TEXT,
+    description TEXT, 
     create_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
