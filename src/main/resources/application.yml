@@ -1,0 +1,26 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: agent-lab
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://127.0.0.1:5432/agent_lab?client_encoding=UTF8
+    username: postgres
+    password: postgres
+    hikari:
+      connection-timeout: 5000
+
+# 模型接口。密钥走环境变量，绝不写死进 yaml（git 会提交这个文件）。
+# 启动前设置环境变量 EMBEDDING_API_KEY=<你的百炼 key>，再 mvn spring-boot:run
+model:
+  embedding:
+    # 百炼 MaaS 自定义部署，OpenAI 兼容协议；代码会自动拼 /embeddings
+    url: https://llm-dye9a3k4ksc50i76.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+    api-key: ${EMBEDDING_API_KEY:}
+    model: qwen3.7-text-embedding
+  chat:
+    url:
+    api-key:
+    model:
