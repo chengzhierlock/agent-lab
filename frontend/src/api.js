@@ -27,3 +27,13 @@ export function upload(kbId, docName, content) {
     body: JSON.stringify({ docName, content })
   })
 }
+
+// 文件上传走 multipart/form-data，不能手动设 Content-Type（浏览器要自己带 boundary）
+export function uploadFile(kbId, file) {
+  const form = new FormData()
+  form.append('file', file)
+  return request(`/kb/${encodeURIComponent(kbId)}/upload-file`, {
+    method: 'POST',
+    body: form
+  })
+}

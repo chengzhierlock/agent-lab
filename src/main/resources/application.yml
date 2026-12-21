@@ -11,6 +11,11 @@ spring:
     password: postgres
     hikari:
       connection-timeout: 5000
+  servlet:
+    multipart:
+      # 单文件上传上限，超出由 Spring 在进 Controller 前拦截（对应 ragent 的文件大小防线）
+      max-file-size: 20MB
+      max-request-size: 25MB
 
 # 模型接口。密钥走环境变量，绝不写死进 yaml（git 会提交这个文件）。
 # 启动前设置环境变量 EMBEDDING_API_KEY=<你的百炼 key>，再 mvn spring-boot:run
