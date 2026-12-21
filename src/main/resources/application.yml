@@ -25,7 +25,17 @@ model:
     url: https://llm-dye9a3k4ksc50i76.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
     api-key: ${EMBEDDING_API_KEY:}
     model: qwen3.7-text-embedding
+  # chat 模型。沿用 ragent 的"模型层 / 连接层"分离：
+  #   active-candidates = 有序候选列表（未来降级顺序），每个候选指明用哪个 provider、哪个 model
+  #   providers         = 各厂商的连接信息（url / key），与具体模型解耦，多个模型可共用一个 provider
+  # 当前只放一个 DeepSeek 候选，路由层按选 B 先直调它，不写遍历降级。
   chat:
-    url:
-    api-key:
-    model:
+    active-candidates:
+      - id: deepseek-chat
+        provider: deepseek
+        model: deepseek-chat
+    providers:
+      deepseek:
+        # OpenAI 兼容协议基址，代码会拼 /chat/completions
+        base-url: https://api.deepseek.com/v1
+        api-key: ${DEEPSEEK_API_KEY:}
