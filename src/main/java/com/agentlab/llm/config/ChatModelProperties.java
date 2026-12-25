@@ -28,12 +28,26 @@ public class ChatModelProperties {
     /** provider 名 -> 连接信息 */
     private final Map<String, Provider> providers = new LinkedHashMap<>();
 
+    /** HTTP 超时：当前单候选直调，超时即中断，不做降级 */
+    private final Timeout timeout = new Timeout();
+
+    /** 上下文组装预算，供 P2 ContextAssembler / P3 ChatService 消费 */
+    private final Context context = new Context();
+
     public List<Candidate> getActiveCandidates() {
         return activeCandidates;
     }
 
     public Map<String, Provider> getProviders() {
         return providers;
+    }
+
+    public Timeout getTimeout() {
+        return timeout;
+    }
+
+    public Context getContext() {
+        return context;
     }
 
     /** 一个模型候选：调哪个厂商的哪个模型 */
@@ -86,6 +100,77 @@ public class ChatModelProperties {
 
         public void setApiKey(String apiKey) {
             this.apiKey = apiKey;
+        }
+    }
+
+    /** HTTP 连接与读取超时（毫秒） */
+    public static class Timeout {
+        private int connectMs = 3000;
+        private int readMs = 60000;
+
+        public int getConnectMs() {
+            return connectMs;
+        }
+
+        public void setConnectMs(int connectMs) {
+            this.connectMs = connectMs;
+        }
+
+        public int getReadMs() {
+            return readMs;
+        }
+
+        public void setReadMs(int readMs) {
+            this.readMs = readMs;
+        }
+    }
+
+    /** 上下文预算：控制历史轮数、检索块数量与注入字符数，防止超模型窗口 */
+    public static class Context {
+        private String systemTemplate = "根据以下资料回答问题，资料未提及的内容不要编造：\n{context}";
+        private int maxHistoryRounds = 10;
+        private int maxContextChars = 8000;
+        private int maxRecallChunks = 5;
+        private int maxQuestionChars = 2000;
+
+        public String getSystemTemplate() {
+            return systemTemplate;
+        }
+
+        public void setSystemTemplate(String systemTemplate) {
+            this.systemTemplate = systemTemplate;
+        }
+
+        public int getMaxHistoryRounds() {
+            return maxHistoryRounds;
+        }
+
+        public void setMaxHistoryRounds(int maxHistoryRounds) {
+            this.maxHistoryRounds = maxHistoryRounds;
+        }
+
+        public int getMaxContextChars() {
+            return maxContextChars;
+        }
+
+        public void setMaxContextChars(int maxContextChars) {
+            this.maxContextChars = maxContextChars;
+        }
+
+        public int getMaxRecallChunks() {
+            return maxRecallChunks;
+        }
+
+        public void setMaxRecallChunks(int maxRecallChunks) {
+            this.maxRecallChunks = maxRecallChunks;
+        }
+
+        public int getMaxQuestionChars() {
+            return maxQuestionChars;
+        }
+
+        public void setMaxQuestionChars(int maxQuestionChars) {
+            this.maxQuestionChars = maxQuestionChars;
         }
     }
 }

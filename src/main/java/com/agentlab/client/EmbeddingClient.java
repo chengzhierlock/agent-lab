@@ -3,6 +3,7 @@ package com.agentlab.client;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
@@ -26,16 +27,26 @@ public class EmbeddingClient {
     /** 必须和 schema.sql 的 vector(1536) 对齐 */
     private static final int EXPECTED_DIM = 1536;
 
-    private final RestClient restClient = RestClient.create();
+    private final RestClient restClient;
 
-    @Value("${model.embedding.url:}")
-    private String baseUrl;
+    private final String baseUrl;
+    private final String apiKey;
+    private final String model;
 
-    @Value("${model.embedding.api-key:}")
-    private String apiKey;
-
-    @Value("${model.embedding.model:}")
-    private String model;
+    public EmbeddingClient(
+            @Value("${model.embedding.url:}") String baseUrl,
+            @Value("${model.embedding.api-key:}") String apiKey,
+            @Value("${model.embedding.model:}") String model,
+            @Value("${model.embedding.connect-timeout-ms:3000}") int connectTimeoutMs,
+            @Value("${model.embedding.read-timeout-ms:60000}") int readTimeoutMs) {
+        this.baseUrl = baseUrl;
+        this.apiKey = apiKey;
+        this.model = model;
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(connectTimeoutMs);
+        factory.setReadTimeout(readTimeoutMs);
+        this.restClient = RestClient.builder().requestFactory(factory).build();
+    }
 
     /**
      * 把一批文本转成向量，返回顺序和入参 texts 一一对应。

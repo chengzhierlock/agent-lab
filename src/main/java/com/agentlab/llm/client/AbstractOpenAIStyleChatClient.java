@@ -4,8 +4,8 @@ import com.agentlab.llm.config.ChatModelProperties;
 import com.agentlab.llm.model.ChatMessage;
 import com.agentlab.llm.model.ChatRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
 
@@ -32,11 +32,22 @@ import java.util.Map;
 @Slf4j
 public abstract class AbstractOpenAIStyleChatClient implements ChatClient {
 
-    private final RestClient restClient = RestClient.create();
+    private final RestClient restClient;
 
-    /** 配置对象由 Spring 注入（就是上一轮搭的 ChatModelProperties） */
-    @Autowired
-    protected ChatModelProperties props;
+    /** 配置对象由 Spring 构造器注入（就是之前搭的 ChatModelProperties） */
+    protected final ChatModelProperties props;
+
+    /**
+     * 构造器注入而非字段注入：字段初始化器执行时 @Autowired 还没注入，读不到超时配置。
+     * 参数进来时 props 已填好值，可以直接用它构建带超时的 RestClient。
+     */
+    protected AbstractOpenAIStyleChatClient(ChatModelProperties props) {
+        this.props = props;
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(props.getTimeout().getConnectMs());
+        factory.setReadTimeout(props.getTimeout().getReadMs());
+        this.restClient = RestClient.builder().requestFactory(factory).build();
+    }
 
     // ==================== 子类钩子 ====================
 

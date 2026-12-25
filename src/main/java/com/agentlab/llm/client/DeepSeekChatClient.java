@@ -1,5 +1,6 @@
 package com.agentlab.llm.client;
 
+import com.agentlab.llm.config.ChatModelProperties;
 import org.springframework.stereotype.Component;
 
 /**
@@ -13,6 +14,10 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class DeepSeekChatClient extends AbstractOpenAIStyleChatClient {
+
+    public DeepSeekChatClient(ChatModelProperties props) {
+        super(props);
+    }
 
     @Override
     public String provider() {
