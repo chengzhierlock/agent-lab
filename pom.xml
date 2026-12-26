@@ -24,6 +24,18 @@
 
     <dependencyManagement>
         <dependencies>
+            <!--
+                Spring Framework 7.0.8 的 SpringExtension 需要 JUnit 6 才有的
+                ExtensionContext.Store.computeIfAbsent；Tika BOM 也管了 JUnit 5.13.4，
+                且 Maven 合并 BOM 是先到先得，所以 junit-bom 必须排在 tika-bom 前面。
+            -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>6.0.3</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <!-- 与 ragent 对齐：Tika 自身 BOM 管版本，Spring Boot BOM 不管 Tika -->
             <dependency>
                 <groupId>org.apache.tika</groupId>
